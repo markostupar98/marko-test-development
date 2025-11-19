@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, Image, StyleSheet, Pressable } from 'react-native';
+import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { Image } from 'expo-image';
 import { Product } from '../../api/types';
 
 interface ProductCardProps {
@@ -16,7 +17,14 @@ export function ProductCard({ product }: ProductCardProps) {
     <Pressable style={styles.card}>
       {/* Product Image */}
       {image && (
-        <Image source={{ uri: image.thumbnail }} style={styles.image} />
+        <Image
+          source={image.thumbnail}
+          placeholder={image.alt || undefined}
+          contentFit="cover"
+          transition={200}
+          style={styles.image}
+          cachePolicy="memory-disk"
+        />
       )}
 
       {/* On Sale Badge */}
