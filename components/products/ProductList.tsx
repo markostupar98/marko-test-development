@@ -1,16 +1,16 @@
+import { FlashList } from '@shopify/flash-list';
 import React from 'react';
 import {
-  FlatList,
-  View,
-  Text,
-  StyleSheet,
   ActivityIndicator,
   RefreshControl,
+  StyleSheet,
+  Text,
+  View,
 } from 'react-native';
-import { useProducts, getAllProducts } from '../../api/products';
-import { ProductCard } from './ProductCard';
-import { useFilterStore } from '../../store/filters';
+import { getAllProducts, useProducts } from '../../api/products';
 import { ProductsQueryParams } from '../../api/types';
+import { useFilterStore } from '../../store/filters';
+import { ProductCard } from './ProductCard';
 
 export function ProductList() {
   // Get filter state from Zustand store
@@ -96,7 +96,7 @@ export function ProductList() {
   };
 
   return (
-    <FlatList
+    <FlashList
       data={products}
       keyExtractor={(item) => item.id.toString()}
       renderItem={({ item }) => <ProductCard product={item} />}
@@ -112,6 +112,8 @@ export function ProductList() {
           tintColor="#4299e1"
         />
       }
+      drawDistance={500}
+      removeClippedSubviews={true}
     />
   );
 }
